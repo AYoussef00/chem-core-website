@@ -49,7 +49,7 @@
     </div>
     <div class="overflow-hidden rounded-3xl border border-line shadow-lg">
       <img
-        src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80"
+        src="{{ asset('images/quality.jpg') }}"
         alt="فحص جودة المواد الكيميائية قبل التوريد"
         width="1200"
         height="800"

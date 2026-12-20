@@ -98,7 +98,7 @@
         background:
             linear-gradient(115deg, rgba(8, 40, 36, 0.92) 0%, rgba(14, 61, 54, 0.78) 48%, rgba(22, 87, 77, 0.55) 100%),
             radial-gradient(circle at 80% 20%, rgba(196, 163, 90, 0.25), transparent 40%),
-            url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+            url('/images/hero.jpg') center/cover no-repeat;
     }
 
     .hero::after {

@@ -23,6 +23,47 @@
   ],
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
 </script>
+<script type="application/ld+json">
+{!! json_encode([
+  '@context' => 'https://schema.org',
+  '@type' => 'BreadcrumbList',
+  'itemListElement' => [
+    ['@type' => 'ListItem', 'position' => 1, 'name' => 'الرئيسية', 'item' => route('home')],
+  ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
+<script type="application/ld+json">
+{!! json_encode([
+  '@context' => 'https://schema.org',
+  '@type' => 'FAQPage',
+  'mainEntity' => [
+    [
+      '@type' => 'Question',
+      'name' => 'ما هو نشاط شركة كيم كور؟',
+      'acceptedAnswer' => [
+        '@type' => 'Answer',
+        'text' => 'كيم كور شركة متخصصة في تجارة وتوريد المواد الكيميائية الصناعية للمصانع والمشاريع بمواصفات معتمدة وأسعار تنافسية.',
+      ],
+    ],
+    [
+      '@type' => 'Question',
+      'name' => 'كم يستغرق الرد على طلب عرض السعر؟',
+      'acceptedAnswer' => [
+        '@type' => 'Answer',
+        'text' => 'يرد فريق المبيعات خلال ساعات عمل قليلة وبمتوسط لا يتجاوز 24 ساعة عمل مع توضيح السعر والكمية ومدة التوريد.',
+      ],
+    ],
+    [
+      '@type' => 'Question',
+      'name' => 'هل تتوفر شهادات التحليل مع الشحنات؟',
+      'acceptedAnswer' => [
+        '@type' => 'Answer',
+        'text' => 'نعم، نراجع شهادات التحليل والمستندات الفنية مع كل توريد لضمان مطابقة المواصفات المطلوبة لخط الإنتاج.',
+      ],
+    ],
+  ],
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+</script>
 @endpush
 
 @section('content')

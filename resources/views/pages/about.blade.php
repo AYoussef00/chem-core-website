@@ -28,7 +28,7 @@
     </div>
     <div class="overflow-hidden rounded-3xl border border-line shadow-lg">
       <img
-        src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
+        src="{{ asset('images/about.jpg') }}"
         alt="فريق كيم كور لتوريد المواد الكيميائية"
         width="1200"
         height="800"

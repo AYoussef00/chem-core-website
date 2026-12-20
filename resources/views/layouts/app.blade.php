@@ -34,7 +34,9 @@
   <meta property="og:description" content="{{ $description }}">
   <meta property="og:url" content="{{ $canonical }}">
   <meta property="og:image" content="{{ $ogImage }}">
-    <meta property="og:image:alt" content="{{ config('cimi.name_ar') }} {{ config('cimi.tagline_ar') }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ config('cimi.name_ar') }} {{ config('cimi.tagline_ar') }}">
 
   {{-- Twitter --}}
   <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +45,7 @@
   <meta name="twitter:image" content="{{ $ogImage }}">
 
   <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+  <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +78,7 @@
       'longitude' => config('cimi.geo.lng'),
     ],
     'areaServed' => 'EG',
-    'sameAs' => array_values(array_filter(config('cimi.social'))),
+    'sameAs' => array_values(array_filter(config('cimi.social'), fn ($url) => is_string($url) && str_starts_with($url, 'http'))),
     'contactPoint' => [
       [
         '@type' => 'ContactPoint',
@@ -87,9 +90,34 @@
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
   </script>
 
+  <script type="application/ld+json">
+  {!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'WholesaleStore',
+    'name' => config('cimi.name_ar') . ' | ' . config('cimi.name_en'),
+    'image' => asset('images/og-cover.jpg'),
+    'url' => config('app.url'),
+    'telephone' => config('cimi.phone'),
+    'email' => config('cimi.email_info'),
+    'priceRange' => '$$',
+    'address' => [
+      '@type' => 'PostalAddress',
+      'streetAddress' => config('cimi.address'),
+      'addressLocality' => 'الجيزة',
+      'addressCountry' => 'EG',
+    ],
+    'geo' => [
+      '@type' => 'GeoCoordinates',
+      'latitude' => config('cimi.geo.lat'),
+      'longitude' => config('cimi.geo.lng'),
+    ],
+  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+  </script>
+
   @stack('schema')
 </head>
 <body>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:text-white">تخطي إلى المحتوى الرئيسي</a>
   @include('partials.header')
 
   <main id="main-content">

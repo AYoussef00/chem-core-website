@@ -36,9 +36,14 @@
         <h2 class="mt-2 text-xl font-bold text-ink" itemprop="name">{{ $product['name'] }}</h2>
         <p class="mt-3 text-sm leading-relaxed text-muted" itemprop="description">{{ $product['desc'] }}</p>
         <meta itemprop="brand" content="{{ config('cimi.name_ar') }}">
-        <a href="{{ route('quote') }}" class="mt-5 inline-flex text-sm font-semibold text-brand hover:text-brand-light">
-          اطلب عرض سعر
-        </a>
+        <div class="mt-5 flex items-center gap-4">
+          <a href="{{ route('products.show', $product['slug']) }}" class="inline-flex text-sm font-semibold text-brand hover:text-brand-light">
+            تفاصيل المنتج
+          </a>
+          <a href="{{ route('quote') }}" class="inline-flex text-sm font-semibold text-accent hover:text-brand">
+            اطلب عرض سعر
+          </a>
+        </div>
       </article>
     @endforeach
   </div>

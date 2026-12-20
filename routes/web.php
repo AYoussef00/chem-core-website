@@ -8,6 +8,7 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/', 'home')->name('home');
     Route::get('/about', 'about')->name('about');
     Route::get('/products', 'products')->name('products');
+    Route::get('/products/{slug}', 'product')->name('products.show');
     Route::get('/quality', 'quality')->name('quality');
     Route::get('/contact', 'contact')->name('contact');
     Route::get('/quote', 'quote')->name('quote');
